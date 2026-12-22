@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#08080C">
+  <title>Shortly — URL Shortener</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+  <div class="ambient ambient-1"></div>
+  <div class="ambient ambient-2"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">◈</span>
+        <span class="brand-name">Shortly</span>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-view="home">Shorten</button>
+        <button class="nav-btn" data-view="links">Links</button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section id="view-home" class="view active">
+        <div class="hero">
+          <div class="eyebrow" data-reveal>
+            <span class="eyebrow-dot"></span>
+            Free forever · No signup
+          </div>
+          <h1 data-reveal>Shorten any URL.<br><span class="gradient-text">Track every click.</span></h1>
+          <p class="hero-sub" data-reveal>Paste a long link and get a short one instantly. Every visit is logged so you can see exactly how it performs.</p>
+        </div>
+
+        <div class="shorten-box" data-reveal>
+          <span class="input-icon">⌘</span>
+          <input id="url-input" type="url" inputmode="url" placeholder="https://example.com/very/long/path..." autocomplete="off" spellcheck="false">
+          <button id="shorten-btn" class="btn-primary">
+            <span class="btn-label">Shorten</span>
+            <span class="btn-spinner"></span>
+          </button>
+        </div>
+        <p id="input-hint" class="input-hint" data-reveal>Press Enter to shorten</p>
+
+        <div class="bulk-row" data-reveal>
+          <label class="btn-bulk">
+            <input type="file" id="csv-input" accept=".csv,text/csv" hidden>
+            + Bulk CSV upload
+          </label>
+          <span id="bulk-status" class="muted"></span>
+        </div>
+
+        <div id="result-area"></div>
+      </section>
+
+      <section id="view-links" class="view">
+        <div class="section-head">
+          <div>
+            <h2>Your Links</h2>
+            <p class="section-sub">Every short link you have created, newest first.</p>
+          </div>
+          <div class="section-actions">
+            <span id="link-count" class="count-pill">0 total</span>
+            <button id="clear-all-btn" class="btn-danger-ghost">Clear all</button>
+          </div>
+        </div>
+        <div id="links-list" class="links-list"></div>
+      </section>
+
+      <section id="view-analytics" class="view">
+        <button id="back-to-links" class="back-btn">← Back to links</button>
+
+        <div class="analytics-head">
+          <div class="analytics-title-wrap">
+            <h2 id="analytics-short" class="analytics-short">—</h2>
+            <p id="analytics-original" class="analytics-original">—</p>
+          </div>
+          <div class="analytics-actions">
+            <button id="analytics-qr-btn" class="btn-copy">Show QR</button>
+            <button id="analytics-copy" class="btn-copy">Copy link</button>
+          </div>
+        </div>
+
+        <div id="analytics-qr" class="qr-panel" style="display:none;"></div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Total Clicks</span>
+            <span id="stat-total" class="stat-value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Clicks Today</span>
+            <span id="stat-today" class="stat-value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Top Source</span>
+            <span id="stat-top-referrer" class="stat-value stat-small">direct</span>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3>Clicks over time</h3>
+            <span class="muted">Last 14 days</span>
+          </div>
+          <div id="chart-container" class="chart-container"></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3>Top referrers</h3>
+          </div>
+          <div id="referrers-container" class="referrers-container"></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3>Live clicks</h3>
+            <span class="live-dot">LIVE</span>
+          </div>
+          <div id="live-feed" class="live-feed"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+    <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
